@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Mechanical Keyboard</title>
+		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500&display=swap" rel="stylesheet" />
+		<style>
+			*{padding:0;margin:0;-webkit-box-sizing:border-box;box-sizing:border-box}input{font-size:6rem;margin-bottom:1rem;border:none;background-color:transparent}input::-webkit-input-placeholder{color:#b9c6d6;opacity:1}input:-ms-input-placeholder{color:#b9c6d6;opacity:1}input::-ms-input-placeholder{color:#b9c6d6;opacity:1}input::placeholder{color:#b9c6d6;opacity:1}input:focus{outline:none}input[type="text"]{width:50rem}button{font-family:"Baloo 2", cursive}.container{background:linear-gradient(165deg, #1a2f4f 0%, #0b1626 100%);font-family:"Baloo 2", cursive;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;margin:0 auto;height:100vh;overflow:visible}.keyboard{display:-webkit-box;display:-ms-flexbox;display:flex;position:relative;border-radius:0.5rem;border-top:0.75rem solid #2c4b73;border-right:0.75rem solid #274362;border-left:0.75rem solid #274362;border-bottom:0.75rem solid #20364d}.keyboard::before{content:"";position:absolute;bottom:-1.5rem;left:-0.75rem;width:calc(100% + (1.5rem));height:2rem;z-index:-1;background-color:#0b1626;border-bottom-left-radius:1.2rem;border-bottom-right-radius:1.2rem;-webkit-box-shadow:0 1.5rem 2rem 0rem #172635;box-shadow:0 1.5rem 2rem 0rem #172635}.keyboard__section{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;background-color:#0b1a2b;border-radius:.5rem;padding:0.25rem .25rem 0 0.25rem}.keyboard__section:last-child{padding-left:0}.keyboard__section:first-child{padding-right:0}.keyboard__section--vertical{-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row}.keyboard__section--backlight-active{-webkit-animation:backlight 3s ease infinite;animation:backlight 3s ease infinite}.keyboard__row{display:-webkit-box;display:-ms-flexbox;display:flex;width:-webkit-min-content;width:-moz-min-content;width:min-content;margin-bottom:.25rem;position:relative}.keyboard__row--vertical{-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;margin-right:.25rem}.keyboard__row--vertical:last-child{margin-right:0}.keyboard__corner{width:0.25rem;height:1rem;background:#0b1a2b;position:absolute}.keyboard__corner--tl{top:2px;left:0px;-webkit-transform:rotate(-225deg);transform:rotate(-225deg);-webkit-transform-origin:50% 0%;transform-origin:50% 0%}.keyboard__corner--tr{top:2px;right:0px;-webkit-transform:rotate(-135deg);transform:rotate(-135deg);-webkit-transform-origin:50% 0%;transform-origin:50% 0%}.keyboard__corner--bl{bottom:2px;left:0px;-webkit-transform:rotate(-135deg);transform:rotate(-135deg);-webkit-transform-origin:50% 100%;transform-origin:50% 100%}.keyboard__corner--br{bottom:2px;right:0px;-webkit-transform:rotate(135deg);transform:rotate(135deg);-webkit-transform-origin:50% 100%;transform-origin:50% 100%}.keyboard.short .keyboard-long-only{display:none}.keyboard.short .last{margin-right:0}.keyboard.large .keyboard-short-only{display:none}.key{position:relative;width:4rem;height:4rem;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-flow:column;flex-flow:column;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;margin-right:.25rem;padding:0.15rem 0.5rem;color:#5c7896;font-size:0.7rem;font-weight:500;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;background:-webkit-gradient(linear, left top, right top, from(#ddd9cf), color-stop(30%, #eae7e1), color-stop(60%, #eae7e1), to(#e2ddd5));background:linear-gradient(90deg, #ddd9cf 0%, #eae7e1 30%, #eae7e1 60%, #e2ddd5);border-radius:.3125rem .3125rem .5rem .5rem;border-top:0.15rem solid #d5cfc3;border-right:0.35rem solid #d9d4c9;border-left:0.35rem solid #d9d4c9;border-bottom:0.6rem solid #c9c6c0;-webkit-box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #ece9e4;box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #ece9e4}.key:last-child{margin-right:0}.key--primary{color:#eae7e1;background:-webkit-gradient(linear, left top, right top, from(#b38728), color-stop(30%, #d4af37), color-stop(60%, #d4af37), to(#c49a2a));background:linear-gradient(90deg, #b38728 0%, #d4af37 30%, #d4af37 60%, #c49a2a);border-radius:.3125rem .3125rem .5rem .5rem;border-top:0.15rem solid #d7b15e;border-right:0.35rem solid #8f6b1f;border-left:0.35rem solid #8f6b1f;border-bottom:0.6rem solid #5a3f0e;-webkit-box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #f6e4a0;box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #f6e4a0}.key--secondary{color:#eae7e1;background:-webkit-gradient(linear, left top, right top, from(#1f3b5f), color-stop(30%, #5c7896), color-stop(60%, #5c7896), to(#223f63));background:linear-gradient(90deg, #1f3b5f 0%, #5c7896 30%, #5c7896 60%, #223f63);border-radius:.3125rem .3125rem .5rem .5rem;border-top:0.15rem solid #1a324f;border-right:0.35rem solid #1c3756;border-left:0.35rem solid #1c3756;border-bottom:0.6rem solid #162a42;-webkit-box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #244a74;box-shadow:0.25rem 0.25rem 1rem 0rem rgba(23,38,53,0.5),inset -1px -1px 5px 0 #244a74}.key--2{width:5.0625rem}.key--3{width:6.125rem}.key--4{width:7.1875rem}.key--5{width:8.25rem}.key--6{width:9.3125rem}.key--7{width:11.4375rem;margin-right:0}.key--8{width:26.3125rem}.key--vert{margin-bottom:.25rem;margin-right:0}.key--vert:last-child{margin-bottom:0}.key--vert.key--5{width:4rem;height:8.25rem}.key--pressed{-webkit-transform:translateY(0.2rem);transform:translateY(0.2rem);-webkit-transition:-webkit-transform 0.05s;transition:-webkit-transform 0.05s;transition:transform 0.05s;transition:transform 0.05s, -webkit-transform 0.05s}.key--convex{background:-webkit-gradient(linear, left top, left bottom, from(#e8c66a), color-stop(#d4af37), to(#b88a24));background:linear-gradient(180deg, #e8c66a, #d4af37, #b88a24)}.options{margin-top:3rem;width:100%}.options__button{width:100%;color:white;background-color:transparent;border:none;outline:none;font-size:2rem;text-align:center;cursor:pointer;-webkit-transition:height 0.4s;transition:height 0.4s;opacity:0.6}.options__panel{overflow:hidden;width:100%;max-height:0;font-size:1.5rem;color:white;background:#152a45;-webkit-box-shadow:0 15px 15px 0 rgba(104,143,168,0.05);box-shadow:0 15px 15px 0 rgba(104,143,168,0.05);-webkit-transition:max-height 0.2s ease-out;transition:max-height 0.2s ease-out}.options__wrapper{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;padding:3rem 0}.options__option{margin-right:2rem}.options__theme-selector{padding:0.5rem 1rem;width:12rem;border:none}.background{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-10;overflow:hidden}.background__element{position:absolute}.background__element--wave{margin-left:-100%;width:200%;margin-left:-100%;width:200%;top:0;right:0;mix-blend-mode:overlay;opacity:0.04;z-index:-100;-webkit-transition:-webkit-transform 0.3s ease;transition:-webkit-transform 0.3s ease;transition:transform 0.3s ease;transition:transform 0.3s ease, -webkit-transform 0.3s ease}.background__element--blob path{-webkit-filter:drop-shadow(2px 5px 5px #0b1626);filter:drop-shadow(2px 5px 5px #0b1626);filter:drop-shadow(2px 5px 5px #0b1626)}.background__element--blob#blob1{left:0rem;top:0rem;fill:#e2c670}.background__element--blob#blob2{right:0rem;top:-5rem;fill:#d4af37}.background__element--blob#blob3{right:15rem;bottom:-5rem;fill:#8a6a1a}.background__element--leaves{max-height:100%;max-width:100%;margin:2rem}.background__element--jungle-circle{width:55rem;height:55rem;border-radius:50%;background:linear-gradient(165deg, #152a45, #050c14);-webkit-box-shadow:inset 20px 20px 10px 0 #0b1a2b;box-shadow:inset 20px 20px 10px 0 #0b1a2b}.background__element--sky-circle{width:45rem;height:45rem;border-radius:50%;background:linear-gradient(165deg, #e58562, #953a19);-webkit-box-shadow:5px 15px 10px 0 #010302;box-shadow:5px 15px 10px 0 #010302}.background__container--jungle,.background__container--sky{height:100%;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;-o-object-fit:cover;object-fit:cover}.text-center{text-align:center}.text-end{text-align:end}.vert-center{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}.text-lg{font-size:1rem;font-weight:500}.condensed{letter-spacing:-1px;font-weight:400}.hidden{display:none}.visually-hidden{position:absolute !important;height:1px;width:1px;overflow:hidden;clip:rect(1px 1px 1px 1px);clip:rect(1px, 1px, 1px, 1px);white-space:nowrap}@-webkit-keyframes backlight{0%{background:#4aa3ff;-webkit-box-shadow:0 0 7px 0 #4aa3ff;box-shadow:0 0 7px 0 #4aa3ff}50%{background:#2f7bdc;-webkit-box-shadow:0 0 10px 4px #2f7bdc;box-shadow:0 0 10px 4px #2f7bdc}100%{background:#4aa3ff;-webkit-box-shadow:0 0 5px 0 #4aa3ff;box-shadow:0 0 5px 0 #4aa3ff}}@keyframes backlight{0%{background:#4aa3ff;-webkit-box-shadow:0 0 7px 0 #4aa3ff;box-shadow:0 0 7px 0 #4aa3ff}50%{background:#2f7bdc;-webkit-box-shadow:0 0 10px 4px #2f7bdc;box-shadow:0 0 10px 4px #2f7bdc}100%{background:#4aa3ff;-webkit-box-shadow:0 0 5px 0 #4aa3ff;box-shadow:0 0 5px 0 #4aa3ff}}#search-bar{caret-color:transparent}
+			#search-bar{width:48rem;max-width:90vw;font-size:1.4rem;line-height:1.2;margin:0 0 1.5rem;padding:0.7rem 1.2rem;border-radius:999px;border:1px solid #2c4b73;background:linear-gradient(180deg, rgba(26,47,79,0.85), rgba(11,22,38,0.85));color:#eae7e1;box-shadow:inset 0 0 8px rgba(13,26,43,0.6),0 8px 18px rgba(10,16,28,0.35)}#search-bar::placeholder{color:#b9c6d6;opacity:.8}#search-bar:focus{outline:none;box-shadow:0 0 0 2px rgba(76,132,199,0.35),inset 0 0 10px rgba(13,26,43,0.6)}
+			@media (max-width:1200px){.keyboard{transform:scale(.9)}}
+			@media (max-width:980px){.keyboard{transform:scale(.8)}#search-bar{font-size:1.2rem;padding:0.6rem 1rem}}
+			@media (max-width:820px){.keyboard{transform:scale(.7)}#search-bar{width:92vw}}
+			@media (max-width:680px){.keyboard{transform:scale(.6)}#search-bar{font-size:1.05rem}}
+			@media (max-width:560px){.keyboard{transform:scale(.52)}#search-bar{font-size:1rem;margin-bottom:1rem}}
+			@media (max-width:480px){.keyboard{transform:scale(.46)}}
+			@media (max-height:720px){.keyboard{transform:scale(.7)}}
+			@media (max-height:600px){.keyboard{transform:scale(.6)}}
+			@media (max-height:500px){.keyboard{transform:scale(.5)}}
+			.footer{margin-top:1.5rem;display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap;font-size:0.95rem;color:#b9c6d6}
+			.footer a{color:#eae7e1;text-decoration:none;border-bottom:1px dashed rgba(234,231,225,0.4);padding-bottom:0.1rem}
+			.footer a:hover{color:#ffffff;border-bottom-color:rgba(255,255,255,0.8)}
+			.footer__label{opacity:0.8}
+\t\t</style>
+	</head>
+	<body class="container">
+		<h1 class="visually-hidden">Mechanical Keyboard simulation</h1>
+		<input type="search" placeholder="Search..." autofocus id="search-bar" aria-label="Search" />
+		<div class="keyboard large">
+			<div class="keyboard__corner keyboard__corner--bl"></div>
+			<div class="keyboard__corner keyboard__corner--tl"></div>
+			<div class="keyboard__corner keyboard__corner--tr"></div>
+			<div class="keyboard__corner keyboard__corner--br"></div>
+			<div class="keyboard__section">
+				<div class="keyboard__row keyboard__row--lg keyboard-long-only">
+					<div data-key="Escape" class="key text-lg  key--primary">ESC</div>
+					<div data-key="F1" class="key text-lg">F1</div>
+					<div data-key="F2" class="key text-lg">F2</div>
+					<div data-key="F3" class="key text-lg">F3</div>
+					<div data-key="F4" class="key text-lg">F4</div>
+					<div data-key="F5" class="key text-lg key--primary">F5</div>
+					<div data-key="F6" class="key text-lg key--primary">F6</div>
+					<div data-key="F7" class="key text-lg key--primary">F7</div>
+					<div data-key="F8" class="key text-lg key--primary">F8</div>
+					<div data-key="F9" class="key text-lg">F9</div>
+					<div data-key="F10" class="key text-lg">F10</div>
+					<div data-key="F11" class="key text-lg">F11</div>
+					<div data-key="F12" class="key text-lg">F12</div>
+					<div data-key="PrintScreen" class="key key--secondary">PRT<br />SC</div>
+					<div data-key="Delete" class="key key--secondary">DEL</div>
+				</div>
+				<div class="keyboard__row keyboard__row--lg">
+					<div data-key="Escape" class="key text-lg  key--primary keyboard-short-only">ESC</div>
+					<div data-key="Backquote" class="key text-lg keyboard-long-only"><span>~</span><span>`</span></div>
+					<div data-key="Digit1" class="key text-lg"><span>!</span><span>1</span></div>
+					<div data-key="Digit2" class="key text-lg"><span>@</span><span>2</span></div>
+					<div data-key="Digit3" class="key text-lg"><span>#</span><span>3</span></div>
+					<div data-key="Digit4" class="key text-lg"><span>$</span><span>4</span></div>
+					<div data-key="Digit5" class="key text-lg"><span>%</span><span>5</span></div>
+					<div data-key="Digit6" class="key text-lg"><span>^</span><span>6</span></div>
+					<div data-key="Digit7" class="key text-lg"><span>&</span><span>7</span></div>
+					<div data-key="Digit8" class="key text-lg"><span>*</span><span>8</span></div>
+					<div data-key="Digit9" class="key text-lg"><span>(</span><span>9</span></div>
+					<div data-key="Digit0" class="key text-lg"><span>)</span><span>0</span></div>
+					<div data-key="Minus" class="key text-lg"><span>_</span><span>-</span></div>
+					<div data-key="Equal" class="key text-lg"><span>+</span><span>=</span></div>
+					<div data-key="Backspace" class="key text-end key--5 key--secondary">BACKSPACE</div>
+				</div>
+				<div class="keyboard__row keyboard__row--lg">
+					<div data-key="Tab" class="key key--3 key--secondary">TAB</div>
+					<div data-key="KeyQ" class="key text-lg">Q</div>
+					<div data-key="KeyW" class="key text-lg">W</div>
+					<div data-key="KeyE" class="key text-lg">E</div>
+					<div data-key="KeyR" class="key text-lg">R</div>
+					<div data-key="KeyT" class="key text-lg">T</div>
+					<div data-key="KeyY" class="key text-lg">Y</div>
+					<div data-key="KeyU" class="key text-lg">U</div>
+					<div data-key="KeyI" class="key text-lg">I</div>
+					<div data-key="KeyO" class="key text-lg">O</div>
+					<div data-key="KeyP" class="key text-lg">P</div>
+					<div data-key="BracketLeft" class="key text-lg"><span>{</span><span>[</span></div>
+					<div data-key="BracketRight" class="key text-lg"><span>}</span><span>]</span></div>
+					<div data-key="Backslash" class="key text-lg text-center key--3"><span>|</span><span>\</span></div>
+				</div>
+				<div class="keyboard__row keyboard__row--lg">
+					<div data-key="CapsLock" class="key key--4 key--secondary">CAPSLOCK</div>
+					<div data-key="KeyA" class="key text-lg">A</div>
+					<div data-key="KeyS" class="key text-lg">S</div>
+					<div data-key="KeyD" class="key text-lg">D</div>
+					<div data-key="KeyF" class="key text-lg">F</div>
+					<div data-key="KeyG" class="key text-lg">G</div>
+					<div data-key="KeyH" class="key text-lg">H</div>
+					<div data-key="KeyJ" class="key text-lg">J</div>
+					<div data-key="KeyK" class="key text-lg">K</div>
+					<div data-key="KeyL" class="key text-lg">L</div>
+					<div data-key="Semicolon" class="key text-lg"><span>:</span><span>;</span></div>
+					<div data-key="Quote" class="key text-lg"><span>"</span><span>'</span></div>
+					<div data-key="Enter" class="key text-end key--6 key--primary">ENTER</div>
+				</div>
+				<div class="keyboard__row keyboard__row--lg">
+					<div data-key="ShiftLeft" class="key key--6 key--secondary">SHIFT</div>
+					<div data-key="KeyZ" class="key text-lg">Z</div>
+					<div data-key="KeyX" class="key text-lg">X</div>
+					<div data-key="KeyC" class="key text-lg">C</div>
+					<div data-key="KeyV" class="key text-lg">V</div>
+					<div data-key="KeyB" class="key text-lg">B</div>
+					<div data-key="KeyN" class="key text-lg">N</div>
+					<div data-key="KeyM" class="key text-lg">M</div>
+					<div data-key="Comma" class="key text-lg"><span><</span><span>,</span></div>
+					<div data-key="Period" class="key text-lg"><span>></span><span>.</span></div>
+					<div data-key="Slash" class="key text-lg"><span>?</span><span>/</span></div>
+					<div data-key="ShiftRight" id="shift-right" class="key text-end key--4 key--secondary">SHIFT</div>
+					<div data-key="ArrowUp" class="key text-lg text-center key--primary keyboard-long-only">&#9651;</div>
+				</div>
+				<div class="keyboard__row keyboard__row--lg">
+					<div data-key="ControlLeft" class="key text-center key--2 key--secondary">CTRL</div>
+					<div data-key="OSLeft" class="key text-center key--2 key--secondary">WIN</div>
+					<div data-key="AltLeft" class="key text-center key--2 key--secondary">ALT</div>
+					<div data-key="Space" class="key key--8 key--primary key--convex"></div>
+					<div data-key="AltRight" class="key text-center key--secondary keyboard-short-grow">ALT</div>
+					<div data-key="ContextMenu" class="key text-center key--secondary keyboard-short-grow keyboard-short-only">
+						FN
+					</div>
+					<div data-key="OSRight" class="key text-center key--secondary keyboard-short-grow">WIN</div>
+					<div data-key="ControlRight" class="key text-center key--secondary keyboard-short-grow last">CTRL</div>
+					<div data-key="ArrowLeft" class="key text-lg text-center key--primary keyboard-long-only">&#9665;</div>
+					<div data-key="ArrowDown" class="key text-lg text-center key--primary keyboard-long-only">&#9661;</div>
+				</div>
+			</div>
+			<div class="keyboard__section keyboard__section--vertical keyboard-long-only">
+				<div class="keyboard__row keyboard__row--vertical">
+					<div data-key="Home" class="key key--vert key--secondary">HOME</div>
+					<div data-key="NumLock" class="key key--vert key--secondary">NUM<br />LK</div>
+					<div data-key="Numpad7" class="key text-lg key--vert"><span>7</span><span class="condensed">HOME</span></div>
+					<div data-key="Numpad4" class="key text-lg key--vert"><span>4</span><span>&#9665;</span></div>
+					<div data-key="Numpad1" class="key text-lg key--vert"><span>1</span><span class="condensed">END</span></div>
+					<div data-key="ArrowRight" class="key text-lg text-center key--vert key--primary">&#9655;</div>
+				</div>
+				<div class="keyboard__row keyboard__row--vertical">
+					<div data-key="End" class="key key--vert key--secondary">END</div>
+					<div data-key="NumpadDivide" class="key text-lg key--vert key--secondary">/</div>
+					<div data-key="Numpad8" class="key text-lg key--vert"><span>8</span><span>&#9651;</span></div>
+					<div data-key="Numpad5" class="key text-lg key--vert">5</div>
+					<div data-key="Numpad2" class="key text-lg key--vert"><span>2</span><span>&#9661;</span></div>
+					<div data-key="Numpad0" class="key text-lg key--vert"><span>0</span><span>INS</span></div>
+				</div>
+				<div class="keyboard__row keyboard__row--vertical">
+					<div data-key="PageUp" class="key key--vert key--secondary">PGUP</div>
+					<div data-key="NumpadMultiply" class="key text-lg key--vert key--secondary">*</div>
+					<div data-key="Numpad9" class="key text-lg key--vert"><span>9</span><span class="condensed">PGUP</span></div>
+					<div data-key="Numpad6" class="key text-lg key--vert"><span>6</span><span>&#9655;</span></div>
+					<div data-key="Numpad3" class="key text-lg key--vert"><span>3</span><span class="condensed">PGDN</span></div>
+					<div data-key="NumpadDecimal" class="key text-lg key--vert"><span>.</span><span>DEL</span></div>
+				</div>
+				<div class="keyboard__row keyboard__row--vertical">
+					<div data-key="PageDown" class="key key--vert key--secondary">PGDN</div>
+					<div data-key="NumpadSubtract" class="key text-lg key--vert key--secondary">-</div>
+					<div data-key="NumpadAdd" class="key text-lg vert-center key--vert key--5 key--secondary">+</div>
+					<div data-key="NumpadEnter" class="key vert-center key--vert key--5 key--primary">ENTER</div>
+				</div>
+			</div>
+		</div>
+		<div class="background">
+			<div class="background__container background__container--jungle">
+			</div>
+		</div>
+
+		<audio data-audio="1" src="mk1b.mp3"></audio>
+		<audio data-audio="2" src="mk2b.mp3"></audio>
+		<audio data-audio="3" src="mk3b.mp3"></audio>
+		<audio data-audio="4" src="mk4b.mp3"></audio>
+		<audio data-audio="5" src="mk5b.mp3"></audio>
+		<script>
+			(() => {
+				// Local Vars
+				let movingBackgroundElements = [];
+				let rotatingBackgroundElements = [];
+				// DOM Cache
+				const $containerJungle = document.querySelector(".background__container--jungle");
+				const $keyboard = document.querySelector(".keyboard");
+				const $inputBar = document.querySelector("#search-bar");
+				const $shiftRight = document.querySelector("#shift-right");
+				const $bottomRightControls = document.querySelectorAll(".keyboard-short-grow");
+
+				// Events
+				// Keypress animation
+				document.addEventListener("keydown", function(e) {
+					e.preventDefault();
+					const key = e.code;
+					const repeat = e.repeat;
+					if (!repeat) {
+						playKeySound();
+						pressKey(key);
+						if (triggerLinkByKey(key)) {
+							$inputBar.focus();
+							return;
+						}
+						if (key && key.startsWith("Numpad")) {
+							applyInputFromKeyData(key);
+						} else {
+							applyInputFromKey(e);
+						}
+						moveBackgroundelements(movingBackgroundElements);
+						rotateBackgroundelements(rotatingBackgroundElements);
+					}
+					$inputBar.focus();
+				});
+				document.addEventListener("keyup", function(e) {
+					const key = e.code;
+					document.querySelector(`[data-key='${key}']`).classList.remove("key--pressed");
+					if (key === "Escape") {
+						clearPressed();
+					}
+				});
+				// Clear all keys on click outside of keyboard
+				document.addEventListener("click", e => {
+					const keyboard = document.querySelector(".keyboard");
+					let targetElement = e.target; // clicked element
+					do {
+						if (targetElement == keyboard) {
+							return;
+						}
+						targetElement = targetElement.parentNode;
+					} while (targetElement);
+					clearPressed();
+				});
+				// Mouse click on keys should type into the search bar
+				$keyboard.addEventListener("click", e => {
+					const keyEl = e.target.closest(".key");
+					if (!keyEl) {
+						$inputBar.focus();
+						return;
+					}
+					const key = keyEl.getAttribute("data-key");
+					if (!key) return;
+					playKeySound();
+					pressKey(key);
+					if (triggerLinkByKey(key)) {
+						$inputBar.focus();
+						return;
+					}
+					applyInputFromKeyData(key);
+					moveBackgroundelements(movingBackgroundElements);
+					rotateBackgroundelements(rotatingBackgroundElements);
+					$inputBar.focus();
+				});
+
+				// On Load Event
+				handleBackgroundElements();
+				updateKeyboardSize();
+				window.addEventListener("resize", updateKeyboardSize);
+
+				// Functions and methods
+				function clearPressed() {
+					document.querySelectorAll(".key").forEach(key => key.classList.remove("key--pressed"));
+				}
+				function pressKey(code) {
+					const el = document.querySelector(`[data-key='${code}']`);
+					if (!el) return;
+					el.classList.add("key--pressed");
+					setTimeout(() => el.classList.remove("key--pressed"), 80);
+				}
+				// TODO: Refactor using length of querySelectorAll of audio atributes
+				function getRandomAudio() {
+					const number = Math.floor(Math.random() * 5) + 1;
+					return number;
+				}
+				function playKeySound() {
+					const audio = document.querySelector(`[data-audio="${getRandomAudio()}"]`);
+					if (!audio) return;
+					audio.currentTime = 0;
+					audio.play();
+				}
+				function performSearch() {
+					const query = $inputBar.value.trim();
+					if (!query) return;
+					const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+					window.open(url, "_blank", "noopener");
+					$inputBar.value = "";
+				}
+				function deleteSelectionOrWord(ctrlKey) {
+					const start = $inputBar.selectionStart ?? $inputBar.value.length;
+					const end = $inputBar.selectionEnd ?? $inputBar.value.length;
+					if (start !== end) {
+						$inputBar.value = $inputBar.value.slice(0, start) + $inputBar.value.slice(end);
+						$inputBar.setSelectionRange(start, start);
+						return;
+					}
+					if (!ctrlKey) {
+						$inputBar.value = $inputBar.value.slice(0, -1);
+						return;
+					}
+					const left = $inputBar.value.slice(0, start);
+					const right = $inputBar.value.slice(end);
+					const trimmed = left.replace(/\s+$/, "");
+					const newLeft = trimmed.replace(/\S+$/, "");
+					$inputBar.value = newLeft + right;
+					$inputBar.setSelectionRange(newLeft.length, newLeft.length);
+				}
+				function insertText(text) {
+					const start = $inputBar.selectionStart ?? $inputBar.value.length;
+					const end = $inputBar.selectionEnd ?? $inputBar.value.length;
+					$inputBar.value = $inputBar.value.slice(0, start) + text + $inputBar.value.slice(end);
+					const nextPos = start + text.length;
+					$inputBar.setSelectionRange(nextPos, nextPos);
+				}
+				function applyInputFromKey(e) {
+					const key = e.key;
+					const code = e.code;
+					if (!key || key === "Shift" || key === "Alt" || key === "Control" || key === "Meta") return;
+					if (key === "Backspace") {
+						deleteSelectionOrWord(e.ctrlKey || e.metaKey);
+						return;
+					}
+					if (key === "Enter" || code === "NumpadEnter") {
+						performSearch();
+						return;
+					}
+					if (key === "Tab" || key === "Escape") return;
+					if (key.length === 1) {
+						insertText(key);
+					}
+				}
+				function applyInputFromKeyData(code) {
+					const map = {
+						Backquote: "`",
+						Minus: "-",
+						Equal: "=",
+						BracketLeft: "[",
+						BracketRight: "]",
+						Backslash: "\\",
+						Semicolon: ";",
+						Quote: "'",
+						Comma: ",",
+						Period: ".",
+						Slash: "/",
+						Space: " ",
+						NumpadAdd: "+",
+						NumpadSubtract: "-",
+						NumpadMultiply: "*",
+						NumpadDivide: "/",
+						NumpadDecimal: ".",
+					};
+					if (code === "Backspace") {
+						deleteSelectionOrWord(false);
+						return;
+					}
+					if (code === "Enter" || code === "NumpadEnter") {
+						performSearch();
+						return;
+					}
+					if (code.startsWith("Numpad") && /^\d$/.test(code.replace("Numpad", ""))) {
+						insertText(code.replace("Numpad", ""));
+						return;
+					}
+					if (code.startsWith("Key")) {
+						insertText(code.replace("Key", "").toLowerCase());
+						return;
+					}
+					if (code.startsWith("Digit")) {
+						insertText(code.replace("Digit", ""));
+						return;
+					}
+					if (map[code]) {
+						insertText(map[code]);
+					}
+				}
+				function triggerLinkByKey(code) {
+					const links = {
+						F1: "https://github.com/Byte0rbit",
+						F2: "https://www.instagram.com/byte__orbit",
+						F5: "https://www.instagram.com/byte__orbit",
+						F6: "https://github.com/Byte0rbit",
+					};
+					const url = links[code];
+					if (!url) return false;
+					window.open(url, "_blank", "noopener,noreferrer");
+					return true;
+				}
+				function moveBackgroundelements(elements) {
+					elements.forEach(element => {
+						const rand = Math.random() * Math.random();
+						let position = +element.getAttribute(["data-posx"]);
+						let direction = element.getAttribute(["data-dir"]);
+						if (position + rand >= 50 && direction === "ltr") {
+							element.setAttribute(["data-dir"], "rtl");
+							direction = "rtl";
+						}
+						if (position - rand <= 0 && direction === "rtl") {
+							element.setAttribute(["data-dir"], "ltr");
+							direction = "ltr";
+						}
+						if (direction === "ltr") {
+							element.setAttribute(["data-posx"], position + rand);
+							element.style.transform = `translateX(${position + rand}%)`;
+							if (position >= 50) {
+								element.setAttribute(["data-dir"], "rtl");
+							}
+						} else if (direction === "rtl") {
+							element.setAttribute(["data-posx"], position - rand);
+							element.style.transform = `translateX(${position - rand}%)`;
+							if (position <= 0) {
+								element.setAttribute(["data-dir"], "ltr");
+							}
+						}
+					});
+				}
+				function rotateBackgroundelements(elements) {
+					elements.forEach(element => {
+						const rotation = +element.getAttribute(["data-rotation"]);
+						const rand = Math.random();
+						element.style.transform = `rotate(${rotation + rand}deg)`;
+						element.setAttribute(["data-rotation"], rotation + rand);
+					});
+				}
+				function handleBackgroundElements() {
+					movingBackgroundElements = [];
+					rotatingBackgroundElements = [];
+					const rotatingElements = $containerJungle.querySelectorAll(".rotating");
+					const movingElements = $containerJungle.querySelectorAll(".moving");
+					rotatingElements.forEach(element => rotatingBackgroundElements.push(element));
+					movingElements.forEach(element => movingBackgroundElements.push(element));
+				}
+				function handleKeyboardSize(value) {
+					if (value) {
+						// Short Keyboard
+						$keyboard.classList.add("short");
+						$keyboard.classList.remove("large");
+						$shiftRight.classList.remove("key--4");
+						$shiftRight.classList.add("key--7");
+						$bottomRightControls.forEach(element => element.classList.add("key--2"));
+					} else {
+						// Large Keyboard
+						$keyboard.classList.remove("short");
+						$keyboard.classList.add("large");
+						$shiftRight.classList.remove("key--7");
+						$shiftRight.classList.add("key--4");
+						$bottomRightControls.forEach(element => element.classList.remove("key--2"));
+					}
+				}
+				function updateKeyboardSize() {
+					handleKeyboardSize(window.innerWidth < 1480);
+				}
+			})();
+		</script>
+	</body>
+</html>
